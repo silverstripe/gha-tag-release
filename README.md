@@ -83,3 +83,11 @@ The following methods have been attempted:
 - Passing in a github token from the calling workflow
 
 It's likely that `${{ github.sha }}` will be good enough though - the intention is that this action will be used to tag the _most recent commit_ on a given branch, e.g. after a pull request is merged.
+
+## Running the bats tests
+
+The tag release support logic in `funcs.sh` is tested with [bats](https://github.com/bats-core/bats-core) 1.7 or newer, which needs `jq` and a `grep` with `-P` support.
+
+```bash
+bats tests/funcs.bats
+```
